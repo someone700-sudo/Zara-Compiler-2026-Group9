@@ -61,12 +61,3 @@ Algorithm TypesCompatible(targetType, sourceType):
   4. Return False
 ```
 
-### Likely Examiner Questions & Model Answers
-**Q1: Why is semantic analysis necessary if a program is already syntactically valid?**  
-*Answer:* Syntax analysis only validates program structure against context-free grammar rules (e.g., matching parentheses, statement layout). It cannot detect context-sensitive errors such as using an undeclared variable, adding a string to an integer, or pushing the wrong data type onto a typed stack.
-
-**Q2: How does your semantic analyzer handle forward references to classes or functions?**  
-*Answer:* We implemented a two-pass algorithm. In the first pass, all class structures and function signatures are registered in the global symbol table without inspecting function bodies. In the second pass, bodies and expressions are analyzed with all types and subprograms already visible.
-
-**Q3: How does your compiler catch pushing an invalid type onto a Stack at compile time?**  
-*Answer:* When inspecting `st.push(item)`, the analyzer extracts the generic element type $T$ from `st`'s declared type `Stack<T>`. It then analyzes the expression `item` to determine its type and calls `types_compatible(T, item_type)`. If incompatible, a semantic error is logged.
