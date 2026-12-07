@@ -1,0 +1,15 @@
+// Invalid Sample 3: Semantic Errors
+// Tests type mismatch, division by constant zero, undeclared identifier, and generic stack violation
+
+// 1. Division by constant zero
+Integer divZero = 10 / 0;
+
+// 2. Type mismatch: narrowing Float to Integer is forbidden
+Integer narrow = 3.14;
+
+// 3. Undeclared identifier
+Integer res = unknownVariable * 2;
+
+// 4. Generic collection type safety violation
+Stack<Integer> intStack = new Stack();
+intStack.push("incompatible_string"); // Pushing String onto Stack<Integer> is an error
