@@ -32,32 +32,4 @@
 ## 4. Limitations
 - Expressions only permit the six spec-defined operators. Expressions containing unauthorized operators like `+` trigger syntax/lexical error reporting.
 
-## 5. How to Explain This (Viva Preparation)
 
-### Talking Points
-1. Top-down recursive descent is an LL(1) parsing technique where grammar productions are transcribed directly into recursive subroutines.
-2. Left recursion in grammar rules must be eliminated (converted to iteration or precedence climbing) to prevent infinite loops.
-3. Operator precedence is enforced structurally by nesting production functions from lowest precedence (`==`) to highest (`*`, `/`).
-4. Abstract Syntax Trees (ASTs) discard non-semantic concrete syntax (such as commas and parentheses) while retaining structural intent.
-5. Panic-mode synchronization allows the parser to recover from missing semicolons or malformed clauses and continue parsing subsequent statements.
-
-### Key Algorithm: Precedence Climbing
-```
-Algorithm ParseSubtraction():
-  node = ParseMultiplication()
-  While current_token is MINUS:
-      op = advance()
-      right = ParseMultiplication()
-      node = BinaryOp("-", node, right)
-  Return node
-```
-
-### Likely Examiner Questions & Model Answers
-**Q1: Why can't a recursive descent parser directly parse a grammar with left recursion?**  
-*Answer:* A production of the form $E \to E - T$ causes a recursive descent parser to call `parse_E()` at the beginning of `parse_E()`, resulting in infinite recursion before any input tokens are consumed. We eliminate left recursion by transforming the rule into an iterative loop: $E \to T \{- T\}^*$.
-
-**Q2: How does panic-mode error recovery work in your parser?**  
-*Answer:* When an unexpected token is encountered, the parser logs a `ParseError` with line, column, and expected token in the `ErrorHandler`. It then enters panic mode and discards incoming tokens until a synchronizing token (such as `;` or `}`) or a statement-starting keyword is reached, where it resumes normal parsing.
-
-**Q3: How does your parser distinguish a class variable declaration `Dog d = ...;` from an assignment or function call?**  
-*Answer:* When encountering an identifier, the parser performs a two-token lookahead (LL(2) inspection). If the identifier is immediately followed by another identifier (e.g., `Dog d`), it parses the construct as a variable declaration of class type `Dog`. Otherwise, it treats it as an expression or assignment.
