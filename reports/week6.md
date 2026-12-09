@@ -31,23 +31,3 @@
 4. The `.code` attribute buffers the linear sequence of three-address instructions generated for each sub-tree.
 5. The `.truelabel` and `.falselabel` attributes implement short-circuit and relational jumping logic.
 6. The `--attributes` CLI flag allows examiners to inspect the bottom-up attribute evaluation process directly.
-
-### Key Algorithm: Synthesized Binary Translation
-```
-Algorithm TranslateBinaryOp(node):
-  1. Translate(node.left)
-  2. Translate(node.right)
-  3. node.place = new_temp()
-  4. node.code  = node.left.code + node.right.code +
-                  [ node.place + " = " + node.left.place + " " + node.op + " " + node.right.place ]
-```
-
-### Likely Examiner Questions & Model Answers
-**Q1: What is the difference between synthesized and inherited attributes?**  
-*Answer:* A synthesized attribute on a parse tree node is computed from the values of attributes at the children of that node. An inherited attribute is computed from the values of attributes at the siblings and parent of that node. Our SDT primarily uses synthesized attributes because information flows naturally bottom-up from atomic literals and variables to statements.
-
-**Q2: What is the purpose of the `.place` attribute?**  
-*Answer:* The `.place` attribute tracks the name of the memory location, variable, or compiler temporary register that will hold the evaluated result of an expression at runtime, enabling parent expressions to reference their operands by name.
-
-**Q3: How does SDT bridge the front-end parser and the intermediate representation?**  
-*Answer:* The parser produces the hierarchical AST. SDT annotates the AST nodes with translation rules that linearize hierarchical expressions and control structures into sequential intermediate instructions (`.code`), bridging the tree structure to linear Three-Address Code.

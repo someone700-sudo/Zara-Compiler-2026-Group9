@@ -20,27 +20,5 @@
 ## 4. Limitations
 - At Week 1, the symbol table was populated programmatically via test cases and the demo script. From Week 3 and 5 onward, it is populated automatically by the parser and semantic analyzer.
 
-## 5. How to Explain This (Viva Preparation)
-
-### Talking Points
-1. The symbol table is the central compile-time database recording every identifier's name, type, and location.
-2. We implemented a scoped symbol table using a stack of hash tables (dictionaries), where each stack frame represents a lexical block.
-3. Name lookup follows static lexical scoping: searching starts at the top of the stack (innermost block) and proceeds downward to global scope.
-4. Variable shadowing is naturally supported: an inner declaration masks an outer declaration without overwriting it.
-5. Duplicate identifiers in the same scope are prohibited and caught during insertion.
-6. Generic collections (`Array<T>` and `Stack<T>`) store both base container type and inner element type metadata.
-7. Subprograms record parameter signatures and return types to enable compile-time arity and type checking.
-
-### Key Algorithm: Lexical Scope Lookup
-```
-Algorithm Lookup(name):
-  Input: Identifier string name
-  Output: SymbolInfo if found, else None
-
-  1. For each scope dictionary in reverse order (from innermost to outermost):
-       If name exists in scope:
-           Return scope[name]
-  2. Return None (symbol is undeclared in accessible scopes)
-
 
 

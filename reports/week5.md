@@ -40,24 +40,3 @@
 ## 4. Limitations
 - Generics are specialized for `Array<T>` and `Stack<T>` as required by the assignment; arbitrary user-defined generic classes are outside the language specification.
 
-## 5. How to Explain This (Viva Preparation)
-
-### Talking Points
-1. Semantic analysis decorates the AST with type information and verifies static contextual constraints that context-free grammars cannot capture.
-2. We implemented a two-pass architecture to support forward referencing of classes and functions.
-3. Zara permits implicit widening from `Integer` to `Float`, but strictly prohibits narrowing from `Float` to `Integer`.
-4. Division by constant zero is caught at compile-time as a semantic error.
-5. Generic data structures (`Array<T>`, `Stack<T>`) enforce element type invariants during assignments and method invocations.
-6. The analyzer does not halt on the first error; it logs all semantic violations to provide comprehensive feedback.
-
-### Key Algorithm: Type Compatibility & Widening
-```
-Algorithm TypesCompatible(targetType, sourceType):
-  1. If targetType == sourceType: Return True
-  2. If targetType == 'Float' and sourceType == 'Integer': Return True (Widening)
-  3. If targetType and sourceType are Classes:
-       Traverse inheritance chain of sourceType:
-         If ancestor == targetType: Return True (Subtyping)
-  4. Return False
-```
-
