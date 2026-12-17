@@ -1,0 +1,8 @@
+Zara Compiler Demonstration
+100
+4
+15
+1
+0
+100
+90
