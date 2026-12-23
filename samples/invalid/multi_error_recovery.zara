@@ -1,0 +1,15 @@
+// Invalid Sample 4: Multi-Phase Error Detection & Recovery
+// Contains Lexical, Syntax, and Semantic errors in one program.
+// Proves the compiler reports errors from multiple phases with line/col and recovery.
+
+// 1. Lexical Error: illegal character '#'
+Integer x = 10 # 5;
+
+// 2. Syntax Error: missing semicolon
+Integer y = 20
+
+// 3. Semantic Error: division by constant zero
+Integer z = y / 0;
+
+// 4. Semantic Error: undeclared identifier
+print(undefinedVar);
